@@ -12,7 +12,7 @@ import (
 /*
 Casbin初始化
 */
-func InitCasbin() *casbin.CachedEnforcer {
+func InitCasbin() *casbin.SyncedEnforcer {
 	adp, err := gormadapter.NewAdapterByDB(global.DB)
 	if err != nil {
 		logrus.Errorf("casbin adapter创建失败：%v", err)
@@ -33,19 +33,21 @@ g = _, _
 e = some(where (p.eft == allow))
 
 [matchers]
-m = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act`
+m = r.sub == p.sub && r.obj == p.obj && r.act == p.act`
 
 	md, err := model.NewModelFromString(casbinModel)
 	if err != nil {
 		logrus.Errorf("casbin模型加载失败: %v", err)
 		return nil
 	}
-	e, err := casbin.NewCachedEnforcer(md, adp)
+	e, err := casbin.NewSyncedEnforcer(md, adp)
 	if err != nil {
-		logrus.Errorf("casbin CachedEnforcer创建失败：%v", err)
+		logrus.Errorf("casbin SyncedEnforcer创建失败：%v", err)
 		return nil
 	}
-	e.SetExpireTime(60 * 60)
-	_ = e.LoadPolicy()
+	err = e.LoadPolicy()
+	if err != nil {
+		logrus.Errorf("casbin 策略加载失败: %v", err)
+	}
 	return e
 }
