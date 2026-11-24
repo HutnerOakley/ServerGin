@@ -22,16 +22,16 @@ type User struct {
 */
 func (u *User) Create() {
 	var user models.UserModel
-	fmt.Println("请选择角色： 1 管理员 2 普通用户")
-	_, err := fmt.Scanln(&user.RoleID)
-	if err != nil {
-		fmt.Println("输入错误", err)
-		return
-	}
-	if user.RoleID != 1 && user.RoleID != 2 {
-		fmt.Println("用户角色输入错误", err)
-		return
-	}
+	//fmt.Println("请选择角色： 1 管理员 2 普通用户")
+	//_, err := fmt.Scanln(&user.RoleID)
+	//if err != nil {
+	//	fmt.Println("输入错误", err)
+	//	return
+	//}
+	//if user.RoleID != 1 && user.RoleID != 2 {
+	//	fmt.Println("用户角色输入错误", err)
+	//	return
+	//}
 
 	// 无限循环，直到用户名合理
 	for {
@@ -85,7 +85,7 @@ func (u *User) Create() {
 	nickName := fmt.Sprintf("%s_%d", user.UserName, rand.IntN(9000)+1000)
 	err = global.DB.Create(&models.UserModel{
 		UserName: user.UserName,
-		RoleID:   user.RoleID,
+		//RoleID:   user.RoleID,
 		NickName: nickName,
 		Password: hashPassword,
 	}).Error
@@ -107,7 +107,7 @@ func (u *User) List() {
 			user.ID,
 			user.UserName,
 			user.NickName,
-			user.RoleID,
+			//user.RoleID,
 			user.CreatedTime.Format("2006-01-02 15:04:05"),
 		)
 	}

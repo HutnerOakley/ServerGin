@@ -9,3 +9,11 @@ redis:
   addr: ""
   password: ""
   db: 1
+system: # 系统运行的ip跟端口
+  mode: release # debug release
+  ip: 127.0.0.1
+  port: 8088
+jwt:
+  expires: 8 # 单位小时
+  issuer: hunter
+  secret: 60xJghLBSDXXRrqvb+9KHYD6f9Z6xVsrZfpok/vZCm/AyNKAn71c4a5Ck8TOiKbGWpIoOE/hjOvQMqkl0F5yyw==
