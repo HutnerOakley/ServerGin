@@ -53,7 +53,7 @@ func JWTAuthMiddleware() gin.HandlerFunc {
 
 		// 将用户信息存入到上下文，方便后续获取
 		c.Set("userID", claims.UserID)
-		c.Set("roleID", claims.RoleID)
+		c.Set("userName", claims.Username)
 		c.Next() // 后续的处理函数可以通过c.Get()来获取当前请求用户的信息
 	}
 }

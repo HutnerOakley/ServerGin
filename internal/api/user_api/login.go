@@ -48,8 +48,8 @@ func (u *UserApi) LoginView(c *gin.Context) {
 
 	// 签发token
 	token, err := jwts.GenToken(jwts.Claims{
-		UserID: user.ID,
-		RoleID: user.RoleID,
+		UserID:   user.ID,
+		Username: user.UserName,
 	})
 	if err != nil {
 		logrus.Errorf("生成token失败 %s", err)

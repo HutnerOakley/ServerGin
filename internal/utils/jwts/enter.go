@@ -18,8 +18,8 @@ var (
 自定义载荷
 */
 type Claims struct {
-	UserID uint `json:"userID"`
-	RoleID int8 `json:"roleID"`
+	UserID   uint   `json:"userID"`
+	Username string `json:"username"`
 }
 
 /*

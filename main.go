@@ -19,6 +19,8 @@ func main() {
 	global.Config = core.ReadConfig()
 	// 数据库
 	global.DB = core.InitGorm()
+	// casbin初始化
+	global.Casbin = core.InitCasbin()
 	// redis
 	global.Redis = core.InitRedis()
 	// 执行迁移
