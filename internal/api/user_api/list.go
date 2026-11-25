@@ -6,6 +6,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func (u *UserApi) UserList(c *gin.Context) {
+func (u *UserApi) UserListView(c *gin.Context) {
 	c.String(http.StatusOK, "ok")
 }

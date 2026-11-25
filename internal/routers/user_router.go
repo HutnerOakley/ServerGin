@@ -18,5 +18,5 @@ func UserRouter(g *gin.RouterGroup) {
 
 	g.POST("users/login", loginLimiter.LimitMiddleware(), userApi.LoginView)
 	g.POST("/users/logout", middleware.JWTAuthMiddleware(), userApi.LogoutView)
-	g.GET("users", middleware.JWTAuthMiddleware(), userApi.UserList)
+	g.GET("users", middleware.JWTAuthMiddleware(), userApi.UserListView)
 }

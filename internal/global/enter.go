@@ -17,5 +17,5 @@ var (
 	Config *config.Config
 	DB     *gorm.DB
 	Redis  *redis.Client
-	Casbin *casbin.CachedEnforcer
+	Casbin *casbin.SyncedEnforcer
 )

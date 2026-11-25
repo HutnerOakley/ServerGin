@@ -20,6 +20,7 @@ func Run() {
 	// 路由分组
 	g := r.Group("api")
 	UserRouter(g)
+	ApiRouter(g)
 
 	addr := global.Config.System.Addr()
 	if global.Config.System.Mode == "release" {
