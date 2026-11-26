@@ -24,11 +24,11 @@ func ApiRouter(g *gin.RouterGroup) {
 
 	// 挂载到resGroup上
 	{
-		resGroup.POST("/create", resApi.CreateApiView)
-		resGroup.PATCH("/update/:id", resApi.UpdateApiView)
-		resGroup.GET("/datail/:id", resApi.DetailApiView)
-		resGroup.GET("/list", resApi.ListView)
-		resGroup.DELETE("delete/:id", resApi.DeleteAPIView)
+		resGroup.POST("", resApi.CreateApiView)
+		resGroup.PATCH("/:id", resApi.UpdateApiView)
+		resGroup.GET(":id", resApi.DetailApiView)
+		resGroup.GET("", resApi.ListView)
+		resGroup.DELETE("/:id", resApi.DeleteAPIView)
 	}
 
 }
