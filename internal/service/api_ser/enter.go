@@ -3,6 +3,7 @@ package api_ser
 import (
 	"ServeGin/internal/global"
 	"ServeGin/internal/models"
+	"ServeGin/internal/service"
 	"context"
 	"errors"
 
@@ -25,20 +26,14 @@ func (s *ApiService) NewApiService() *ApiService {
 	return &ApiService{}
 }
 
-// 状态常量
-const (
-	StatusDisabled = 0 // 禁用
-	StatusEnabled  = 1 // 启用
-)
-
 /*
 新增api资源
 */
 func (s *ApiService) CreateApi(ctx context.Context, name, path, method, group string) error {
-	var api models.ApiModel
+
 	var count int64
 	// 校验path+method是否重复
-	err := global.DB.WithContext(ctx).Take(&api, "path= ? AND method = ?", path, method).Count(&count).Error
+	err := global.DB.WithContext(ctx).Model(&models.ApiModel{}).Where("path= ? AND method = ?", path, method).Count(&count).Error
 	if err != nil {
 		return err
 	}
@@ -52,10 +47,7 @@ func (s *ApiService) CreateApi(ctx context.Context, name, path, method, group st
 		Method: method,
 		Group:  group,
 	}).Error
-	if err != nil {
-		return err
-	}
-	return nil
+	return err
 }
 
 /*
@@ -78,7 +70,7 @@ func (s *ApiService) UpdateApi(ctx context.Context, id uint, name, group *string
 		updates["group"] = *group
 	}
 	if status != nil {
-		if *status != StatusDisabled && *status != StatusEnabled {
+		if *status != service.StatusDisabled && *status != service.StatusEnabled {
 			return errors.New("status取值非法，仅支持0或1")
 		}
 		updates["status"] = *status
@@ -89,10 +81,7 @@ func (s *ApiService) UpdateApi(ctx context.Context, id uint, name, group *string
 	}
 
 	err = global.DB.WithContext(ctx).Model(&api).Updates(updates).Error
-	if err != nil {
-		return err
-	}
-	return nil
+	return err
 }
 
 /*
@@ -160,6 +149,6 @@ func (s *ApiService) GetApiById(ctx context.Context, id uint) (*models.ApiModel,
 func (s *ApiService) ListApi(ctx context.Context) ([]models.ApiModel, error) {
 	var apiList []models.ApiModel
 	// 查询状态启用、未删除的api
-	err := global.DB.WithContext(ctx).Where("status = ?", StatusEnabled).Find(&apiList).Error
+	err := global.DB.WithContext(ctx).Where("status = ?", service.StatusEnabled).Find(&apiList).Error
 	return apiList, err
 }
