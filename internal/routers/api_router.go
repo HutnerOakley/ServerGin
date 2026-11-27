@@ -4,7 +4,7 @@ import (
 	"ServeGin/internal/api"
 	"ServeGin/internal/global"
 	"ServeGin/internal/middleware"
-	"ServeGin/internal/service/user_ser"
+	"ServeGin/internal/service/rbac_ser"
 
 	"github.com/gin-gonic/gin"
 )
@@ -14,12 +14,12 @@ Api资源路由
 */
 func ApiRouter(g *gin.RouterGroup) {
 	resApi := api.App.ResourceApi
-	userService := user_ser.NewUserService()
+	perService := rbac_ser.NewPermissionService()
 
 	// 子路由
 	resGroup := g.Group("/resources").Use(
 		middleware.JWTAuthMiddleware(),
-		middleware.CasbinMiddleware(global.Casbin, userService),
+		middleware.CasbinMiddleware(global.Casbin, perService),
 	)
 
 	// 挂载到resGroup上

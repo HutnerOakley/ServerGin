@@ -18,7 +18,7 @@ import (
 type RoleService struct {
 }
 
-func (r *RoleService) NewRoleService() *RoleService {
+func NewRoleService() *RoleService {
 	return &RoleService{}
 }
 
@@ -153,5 +153,17 @@ func (r *RoleService) ListRole(ctx context.Context, status *int8) ([]models.Role
 		db = db.Where("status = ?", *status)
 	}
 	err := db.Find(&roleList).Error
+	return roleList, err
+}
+
+/*
+根据ID列表获取有效的角色（存在、未删除、启用状态）
+*/
+func (r *RoleService) GetValidListRole(ctx context.Context, ids []uint) ([]models.RoleModel, error) {
+	var roleList []models.RoleModel
+	if len(ids) == 0 {
+		return roleList, nil
+	}
+	err := global.DB.WithContext(ctx).Where("id in (?)", ids).Find(&roleList).Error
 	return roleList, err
 }

@@ -22,7 +22,7 @@ type ApiService struct {
 /*
 创建ApiService实例
 */
-func (s *ApiService) NewApiService() *ApiService {
+func NewApiService() *ApiService {
 	return &ApiService{}
 }
 
@@ -150,5 +150,15 @@ func (s *ApiService) ListApi(ctx context.Context) ([]models.ApiModel, error) {
 	var apiList []models.ApiModel
 	// 查询状态启用、未删除的api
 	err := global.DB.WithContext(ctx).Where("status = ?", service.StatusEnabled).Find(&apiList).Error
+	return apiList, err
+}
+
+/*
+根据ID查询可用的api资源
+*/
+func (s *ApiService) GetEnabledListApi(ctx context.Context, ids []uint) ([]models.ApiModel, error) {
+
+	var apiList []models.ApiModel
+	err := global.DB.WithContext(ctx).Where("id IN ? AND status = ?", ids, service.StatusEnabled).Find(&apiList).Error
 	return apiList, err
 }

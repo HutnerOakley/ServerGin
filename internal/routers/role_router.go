@@ -4,19 +4,19 @@ import (
 	"ServeGin/internal/api"
 	"ServeGin/internal/global"
 	"ServeGin/internal/middleware"
-	"ServeGin/internal/service/user_ser"
+	"ServeGin/internal/service/rbac_ser"
 
 	"github.com/gin-gonic/gin"
 )
 
 func RoleRouter(g *gin.RouterGroup) {
 	roleApi := api.App.RoleApi
-	userService := user_ser.NewUserService()
+	perService := rbac_ser.NewPermissionService()
 
 	// 子路由
 	roleGroup := g.Group("/roles").Use(
 		middleware.JWTAuthMiddleware(),
-		middleware.CasbinMiddleware(global.Casbin, userService),
+		middleware.CasbinMiddleware(global.Casbin, perService),
 	)
 
 	// 挂载到roleGroup上

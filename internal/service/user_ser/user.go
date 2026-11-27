@@ -66,16 +66,12 @@ func (s *UserService) Logout(ctx context.Context, token string) error {
 }
 
 /*
-获取用户对应的角色
+获取用户基本信息
 */
-func (s *UserService) GetRoleIDs(ctx context.Context, userId uint) ([]uint, error) {
-
-	var roleIds []uint
-	// 查询用户对应的角色ids(角色存在的)
-	err := global.DB.WithContext(ctx).Model(&models.UserRoleModel{}).Joins("INNER JOIN role_models r ON user_role_models.role_id=r.id").
-		Select("user_role_models.role_id").Where("user_role_models.user_id=? AND r.is_deleted IS NULL", userId).Scan(&roleIds).Error
-	if err != nil {
+func (s *UserService) GetUser(ctx context.Context, userId uint) (*models.UserModel, error) {
+	var user models.UserModel
+	if err := global.DB.WithContext(ctx).Take(&user, userId).Error; err != nil {
 		return nil, err
 	}
-	return roleIds, nil
+	return &user, nil
 }

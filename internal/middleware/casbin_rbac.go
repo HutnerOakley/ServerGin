@@ -1,7 +1,7 @@
 package middleware
 
 import (
-	"ServeGin/internal/service/user_ser"
+	"ServeGin/internal/service/rbac_ser"
 	"ServeGin/internal/utils/res"
 	"strconv"
 
@@ -13,7 +13,7 @@ import (
 /*
 Casbin中间件，处理
 */
-func CasbinMiddleware(enforcer *casbin.SyncedEnforcer, userService *user_ser.UserService) gin.HandlerFunc {
+func CasbinMiddleware(enforcer *casbin.SyncedEnforcer, perService *rbac_ser.PermissionService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		// 1.获取userid
 		userIdAny, exists := c.Get("userID")
@@ -31,7 +31,7 @@ func CasbinMiddleware(enforcer *casbin.SyncedEnforcer, userService *user_ser.Use
 		}
 
 		// 2.查询用户当前有效的roleIDs
-		roleIds, err := userService.GetRoleIDs(c.Request.Context(), userId)
+		roleIds, err := perService.GetRoleIDs(c.Request.Context(), userId)
 		if err != nil {
 			logrus.Errorf("查询用户角色失败: %v", err)
 			res.FailWithMsg("权限查询异常", c)
