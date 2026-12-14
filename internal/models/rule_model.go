@@ -10,16 +10,16 @@ type Meta struct {
 */
 type MenusModel struct {
 	BaseModel
-	ParentID   uint          `gorm:"default:0;index;comment:父菜单ID，0为顶级" json:"parentId"`
-	Children   []*MenusModel `gorm:"-" json:"children"`
-	Name       string        `gorm:"size:128;not null;comment:菜单名称" json:"name"`
-	Path       string        `gorm:"size:255;comment:前端路由path" json:"path"`
-	Component  string        `gorm:"size:255;comment:前端组件地址" json:"component"`
-	Meta       `json:"meta" gorm:"embedded"`
-	Type       int8   `gorm:"not null;comment:类型 1目录 2菜单 3按钮" json:"type"`
-	Permission string `gorm:"size:128;comment:前端权限标识" json:"permission"`
-	Sort       int    `gorm:"default:0;comment:排序" json:"sort"`
-	Status     int8   `gorm:"default:1;comment:状态 1启用 0禁用" json:"status"`
+	ParentID   uint                          `gorm:"default:0;index;comment:父菜单ID，0为顶级" json:"parentId"`
+	Children   []*MenusModel                 `gorm:"-" json:"children"`
+	Name       string                        `gorm:"size:128;not null;comment:菜单名称" json:"name"`
+	Path       string                        `gorm:"size:255;comment:前端路由path" json:"path"`
+	Component  string                        `gorm:"size:255;comment:前端组件地址" json:"component"`
+	Meta       `json:"meta" gorm:"embedded"` // embedded:GORM 嵌入字段（内嵌结构体）,把 Meta 的字段平铺到menus单表，不做外键关联，数据库依然是一张菜单表。
+	Type       int8                          `gorm:"not null;comment:类型 1目录 2菜单 3按钮" json:"type"`
+	Permission string                        `gorm:"size:128;comment:前端权限标识" json:"permission"`
+	Sort       int                           `gorm:"default:0;comment:排序" json:"sort"`
+	Status     int8                          `gorm:"default:1;comment:状态 1启用 0禁用" json:"status"`
 }
 
 /*
